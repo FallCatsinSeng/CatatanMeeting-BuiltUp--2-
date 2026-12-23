@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Outer Glow / Background Circle -->
+    <path
+        android:fillColor="#33FFFFFF"
+        android:pathData="M50,4 C24.6,4 4,24.6 4,50 C4,75.4 24.6,96 50,96 C75.4,96 96,75.4 96,50 C96,24.6 75.4,4 50,4 Z" />
+
+    <!-- White Card Base -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,24 C26.7,24 24,26.7 24,30 L24,70 C24,73.3 26.7,76 30,76 L70,76 C73.3,76 76,73.3 76,70 L76,30 C76,26.7 73.3,24 70,24 Z" />
+
+    <!-- Header Accent -->
+    <path
+        android:fillColor="#5C6BC0"
+        android:pathData="M30,24 C26.7,24 24,26.7 24,30 L24,38 L76,38 L76,30 C76,26.7 73.3,24 70,24 Z" />
+
+    <!-- Notebook Clips / Rings -->
+    <path
+        android:fillColor="#FFCA28"
+        android:pathData="M34,18 C32.3,18 31,19.3 31,21 L31,27 C31,28.7 32.3,30 34,30 C35.7,30 37,28.7 37,27 L37,21 C37,19.3 35.7,18 34,18 Z" />
+    <path
+        android:fillColor="#FFCA28"
+        android:pathData="M50,18 C48.3,18 47,19.3 47,21 L47,27 C47,28.7 48.3,30 50,30 C51.7,30 53,28.7 53,27 L53,21 C53,19.3 51.7,18 50,18 Z" />
+    <path
+        android:fillColor="#FFCA28"
+        android:pathData="M66,18 C64.3,18 63,19.3 63,21 L63,27 C63,28.7 64.3,30 66,30 C67.7,30 69,28.7 69,27 L69,21 C69,19.3 67.7,18 66,18 Z" />
+
+    <!-- Text / Note Lines -->
+    <path
+        android:fillColor="#7986CB"
+        android:pathData="M34,46 L66,46 C67.1,46 68,45.1 68,44 C68,42.9 67.1,42 66,42 L34,42 C32.9,42 32,42.9 32,44 C32,45.1 32.9,46 34,46 Z" />
+    <path
+        android:fillColor="#7986CB"
+        android:pathData="M34,55 L58,55 C59.1,55 60,54.1 60,53 C60,51.9 59.1,51 58,51 L34,51 C32.9,51 32,51.9 32,53 C32,54.1 32.9,55 34,55 Z" />
+    <path
+        android:fillColor="#7986CB"
+        android:pathData="M34,64 L50,64 C51.1,64 52,63.1 52,62 C52,60.9 51.1,60 50,60 L34,60 C32.9,60 32,60.9 32,62 C32,63.1 32.9,64 34,64 Z" />
+
+    <!-- Checkmark Badge in bottom right -->
+    <path
+        android:fillColor="#26A69A"
+        android:pathData="M66,74 C72.6,74 78,68.6 78,62 C78,55.4 72.6,50 66,50 C59.4,50 54,55.4 54,62 C54,68.6 59.4,74 66,74 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M63,65.2 L59.8,62 L58.4,63.4 L63,68 L72,59 L70.6,57.6 Z" />
+</vector>

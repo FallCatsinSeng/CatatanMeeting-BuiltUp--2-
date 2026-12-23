@@ -1,0 +1,71 @@
+plugins {
+    id 'com.android.application'
+}
+
+def demoDosen = providers.gradleProperty("demoDosen").isPresent()
+def envFile = rootProject.layout.projectDirectory.file(".env")
+def envText = providers.fileContents(envFile).asText.getOrElse("").replace("\uFEFF", "")
+def envLine = envText.readLines().find { it ==~ /\s*OPENROUTER_API_KEY\s*=.*/ }
+def demoKey = envLine ? envLine.substring(envLine.indexOf('=') + 1).trim() : ""
+if (demoKey.size() >= 2 && ((demoKey.startsWith('"') && demoKey.endsWith('"')) ||
+        (demoKey.startsWith("'") && demoKey.endsWith("'")))) {
+    demoKey = demoKey.substring(1, demoKey.size() - 1).trim()
+}
+if ((demoDosen || !demoKey.isEmpty()) && !(demoKey ==~ /sk-or-[A-Za-z0-9._-]{20,}/)) {
+    throw new GradleException("Isi OPENROUTER_API_KEY di file .env folder utama dengan kunci OpenRouter yang valid.")
+}
+
+if (demoDosen) layout.buildDirectory.set(layout.projectDirectory.dir("build/dosen"))
+
+android {
+    buildFeatures { buildConfig true }
+    namespace 'com.example.catatanmeeting'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.catatanmeeting"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        debug {
+            buildConfigField "String", "DEMO_KEY", groovy.json.JsonOutput.toJson(demoKey)
+        }
+        release {
+            buildConfigField "String", "DEMO_KEY", '""'
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'androidx.coordinatorlayout:coordinatorlayout:1.2.0'
+
+    // Room
+    implementation 'androidx.room:room-runtime:2.6.1'
+    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+
+    // Lifecycle + ViewModel
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.8.4'
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.8.4'
+    implementation 'androidx.lifecycle:lifecycle-common-java8:2.8.4'
+    implementation 'androidx.lifecycle:lifecycle-runtime:2.8.4'
+
+    // Gson
+    implementation 'com.google.code.gson:gson:2.11.0'
+
+    testImplementation 'junit:junit:4.13.2'
+}

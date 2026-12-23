@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Catatan Meeting</string>
+    <string name="splash_subtitle">Kelola &amp; Catat Meeting Lebih Mudah</string>
+    <string name="app_version">Versi 1.0.0</string>
+</resources>
